@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { SearchX } from "lucide-react";
 import { Suspense } from "react";
 import { claseBoton } from "@/components/ui/boton";
 import { Contenedor } from "@/components/ui/Contenedor";
 import { EncabezadoSeccion } from "@/components/ui/EncabezadoSeccion";
 import { EsqueletoGrillaProductos } from "@/features/catalogo/components/Esqueletos";
-import { ListaProductosProgresiva } from "@/features/catalogo/components/ListaProductosProgresiva";
+import { ListaProductosPaginada } from "@/features/catalogo/components/ListaProductosPaginada";
 import { SeccionRecomendaciones } from "@/features/catalogo/components/SeccionRecomendaciones";
+import { PRODUCTOS_POR_PAGINA } from "@/lib/config";
 import { searchProducts } from "@/lib/data";
+import { hrefDePagina, numeroDePagina, paginar } from "@/lib/utils/paginacion";
 
 export const metadata: Metadata = {
   title: "Resultados de búsqueda",
@@ -25,16 +28,20 @@ async function Resultados({ searchParams }: Pick<PageProps<"/buscar">, "searchPa
   const categoria = primero(params.categoria) || undefined;
 
   const productos = await searchProducts(consulta, categoria);
+  const parametros = { q: consulta || undefined, categoria };
+  const solicitada = numeroDePagina(params.page);
+  const resultado = paginar(productos, solicitada, PRODUCTOS_POR_PAGINA);
+  if (solicitada > resultado.pagina) redirect(hrefDePagina("/buscar", resultado.pagina, parametros));
   const titulo = consulta ? `Resultados para “${consulta}”` : "Todos los productos";
 
   return (
     <>
       <EncabezadoSeccion titulo={titulo} nivel={1} />
-      <p role="status" className="mb-4 text-sm text-gris-texto">
-        {productos.length === 1 ? "1 producto" : `${productos.length} productos`}
-      </p>
       {productos.length === 0 ? (
         <div className="flex max-w-md flex-col items-start gap-4 py-6">
+          <p role="status" className="text-sm text-gris-texto">
+            0 productos
+          </p>
           <SearchX size={40} strokeWidth={1.5} aria-hidden="true" className="text-gris-texto" />
           <p className="text-gris-medio">
             No encontramos productos con esa búsqueda. Revisa la ortografía o prueba con una palabra
@@ -45,7 +52,7 @@ async function Resultados({ searchParams }: Pick<PageProps<"/buscar">, "searchPa
           </Link>
         </div>
       ) : (
-        <ListaProductosProgresiva productos={productos} />
+        <ListaProductosPaginada resultado={resultado} rutaBase="/buscar" parametros={parametros} />
       )}
       <SeccionRecomendaciones excluirIds={productos.map((p) => p.id)} />
     </>
@@ -59,7 +66,7 @@ export default function PaginaBuscar(props: PageProps<"/buscar">) {
         <Suspense
           fallback={
             <div className="min-h-[110vh]">
-              <EsqueletoGrillaProductos cantidad={4} />
+              <EsqueletoGrillaProductos cantidad={PRODUCTOS_POR_PAGINA} />
             </div>
           }
         >

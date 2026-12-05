@@ -223,6 +223,7 @@ export function adaptarCategorias(
         id: `cat-${slug}`,
         slug,
         nombre: c.name,
+        cantidad: c.count,
         fondo: fondoDeCategoria(slug),
         imagen: c.image ?? conFoto?.imagenes[0] ?? null,
         sugerenciaFoto: `[foto: ${c.name.toLowerCase()}]`,

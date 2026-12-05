@@ -7,10 +7,12 @@ type Props = {
   categoria: Categoria;
   /** Foto del primer pantallazo: se carga de inmediato. */
   prioridad?: boolean;
+  /** Muestra cuántos productos tiene bajo el nombre. */
+  mostrarCantidad?: boolean;
 };
 
 /** Tarjeta de categoría: foto a todo el fondo y el nombre en una barra abajo. */
-export function TarjetaCategoria({ categoria, prioridad = false }: Props) {
+export function TarjetaCategoria({ categoria, prioridad = false, mostrarCantidad = false }: Props) {
   return (
     <Link
       href={`/categoria/${categoria.slug}`}
@@ -25,7 +27,14 @@ export function TarjetaCategoria({ categoria, prioridad = false }: Props) {
         prioridad={prioridad}
       />
       <span className="relative flex min-h-8 items-center justify-between rounded-md bg-white/95 px-2 py-1.5 font-titulos text-base font-extrabold leading-[1.1] md:px-2.5 md:py-2 md:text-xl">
-        {categoria.nombre}
+        <span className="flex flex-col">
+          {categoria.nombre}
+          {mostrarCantidad && (
+            <span className="font-texto text-xs font-medium text-gris-texto">
+              {categoria.cantidad} {categoria.cantidad === 1 ? "producto" : "productos"}
+            </span>
+          )}
+        </span>
         <ArrowRight
           size={20}
           strokeWidth={2.4}

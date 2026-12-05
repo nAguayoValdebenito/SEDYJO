@@ -13,13 +13,21 @@ type Props = {
   style?: CSSProperties;
   /** Nivel del título del producto: 2 cuando la lista cuelga directo del título de la página. */
   nivelTitulo?: 2 | 3;
+  /** Foto de la primera fila: se carga de inmediato (mejora el LCP). */
+  prioridad?: boolean;
 };
 
 /**
  * Tarjeta de producto clara: foto, nombre, precio, precio por unidad y selector de cantidad.
  * Al pasar el cursor solo cambia el borde y la sombra; el que crece (~2 %) es el botón "Agregar".
  */
-export function TarjetaProducto({ producto, className, style, nivelTitulo = 3 }: Props) {
+export function TarjetaProducto({
+  producto,
+  className,
+  style,
+  nivelTitulo = 3,
+  prioridad = false,
+}: Props) {
   const Titulo = nivelTitulo === 2 ? "h2" : "h3";
   const descuento = porcentajeDescuento(producto.precio, producto.precioAnterior);
   const imagen = producto.imagenes[0] ?? null;
@@ -43,7 +51,8 @@ export function TarjetaProducto({ producto, className, style, nivelTitulo = 3 }:
           <FotoOMarcador
             src={imagen}
             alt={producto.nombre}
-            sizes="(min-width: 768px) 210px, 50vw"
+            sizes="(min-width: 1200px) 190px, (min-width: 1024px) 24vw, (min-width: 640px) 33vw, 50vw"
+            prioridad={prioridad}
           />
         </div>
         <Link
