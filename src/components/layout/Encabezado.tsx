@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Contenedor } from "@/components/ui/Contenedor";
 import { BotonCarrito } from "@/features/carrito/components/BotonCarrito";
 import { getCategories, getImagenesSitio } from "@/lib/data";
+import { agruparCategorias } from "@/lib/data/grupos-categorias";
 import { Buscador } from "./Buscador";
 import { EncabezadoPegajoso } from "./EncabezadoPegajoso";
 import { MenuCategorias } from "./MenuCategorias";
@@ -19,7 +20,10 @@ export async function Encabezado() {
     getCategories(),
     getImagenesSitio(),
   ]);
-  const categorias = categoriasCompletas.map(({ slug, nombre }) => ({ slug, nombre }));
+  // El agrupamiento se hace aquí (servidor): al menú solo viajan datos mínimos y serializables.
+  const grupos = agruparCategorias(
+    categoriasCompletas.map(({ slug, nombre, cantidad }) => ({ slug, nombre, cantidad })),
+  );
   // El logo se puede cambiar desde la API; si no hay, se usa el que viene con la tienda.
   const logo = imagenesSitio.logo?.url ?? "/logo.webp";
 
@@ -50,7 +54,7 @@ export async function Encabezado() {
             </span>
           </Link>
 
-          <MenuCategorias categorias={categorias} className="order-1 shrink-0 sm:order-none" />
+          <MenuCategorias grupos={grupos} className="order-1 shrink-0 sm:order-none" />
 
           <Buscador className="order-5 basis-full sm:order-none sm:min-w-0 sm:flex-1 sm:basis-0" />
 

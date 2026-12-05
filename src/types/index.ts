@@ -8,6 +8,8 @@ export type Categoria = {
   id: string;
   slug: string;
   nombre: string;
+  /** Cantidad de productos que la API informa para la categoría. */
+  cantidad: number;
   /** Color de fondo de la tarjeta de categoría. */
   fondo: string;
   /** Imagen pre-optimizada (WebP). Si falta, se muestra un marcador. */

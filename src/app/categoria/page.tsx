@@ -21,7 +21,7 @@ export default function PaginaCategorias() {
     <main id="contenido" tabIndex={-1} className="outline-none">
       <Contenedor className="min-h-[50vh]">
         <Suspense fallback={<EsqueletoCategorias />}>
-          <SeccionCategorias conEnlace={false} nivelTitulo={1} />
+          <SeccionCategorias conEnlace={false} nivelTitulo={1} porGrupos />
         </Suspense>
       </Contenedor>
     </main>
