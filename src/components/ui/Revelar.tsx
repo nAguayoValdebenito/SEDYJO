@@ -57,6 +57,7 @@ function useRevelado(ref: RefObject<HTMLElement | null>, porHijo: boolean) {
 type Props = {
   children: ReactNode;
   className?: string;
+  id?: string;
 };
 
 /** Revela el bloque completo al entrar en pantalla. */
@@ -71,11 +72,11 @@ export function Revelar({ children, className }: Props) {
 }
 
 /** Revela a los hijos directos en cascada de 50 ms (tope de 8 escalones). */
-export function RevelarGrupo({ children, className }: Props) {
+export function RevelarGrupo({ children, className, id }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   useRevelado(ref, true);
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} id={id} className={className}>
       {children}
     </div>
   );

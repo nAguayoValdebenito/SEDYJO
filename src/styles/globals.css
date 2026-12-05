@@ -256,21 +256,103 @@
   }
 }
 
-/* ---------- Carga por lotes: entrada de los productos nuevos ---------- */
+/* ---------- Menú de categorías en celular: cajón lateral ---------- */
 
-.entrada-lote {
-  animation: entrada-lote 560ms var(--ease-salida) both;
-  animation-delay: calc(var(--i, 0) * 70ms);
+.cajon-velo {
+  animation: aparece 160ms ease-out both;
 }
 
-@keyframes entrada-lote {
+.cajon-entra {
+  animation: cajon-entra 200ms var(--ease-salida) both;
+}
+
+.cajon-nivel {
+  animation: cajon-nivel 180ms var(--ease-salida) both;
+}
+
+@keyframes cajon-entra {
   from {
+    transform: translateX(-24px);
     opacity: 0;
-    transform: translateY(28px) scale(0.95);
   }
   to {
-    opacity: 1;
     transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes cajon-nivel {
+  from {
+    transform: translateX(16px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Salida: se aplica con data-saliendo antes de desmontar el cajón. */
+.cajon-velo[data-saliendo] {
+  animation: velo-sale 170ms ease-in both;
+}
+
+.cajon-entra[data-saliendo] {
+  animation: cajon-sale 170ms cubic-bezier(0.7, 0, 0.84, 0) both;
+}
+
+@keyframes cajon-sale {
+  to {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+}
+
+@keyframes velo-sale {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Panel derecho del menú de escritorio al cambiar de grupo: fundido corto. */
+.grupo-cambia {
+  animation: grupo-cambia 180ms var(--ease-salida) both;
+}
+
+@keyframes grupo-cambia {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cajon-velo,
+  .cajon-entra,
+  .cajon-nivel,
+  .grupo-cambia {
+    animation: none;
+  }
+}
+
+/* Listado paginado: mientras llega la otra página, la rejilla se atenúa en vez de congelarse. */
+.grilla-pagina {
+  transition: opacity 150ms ease-out;
+}
+
+.grilla-pagina[data-cargando] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* El fundido de la rejilla nueva solo corre tras un cambio de página (no en la carga inicial). */
+html[data-paginado] .grilla-pagina-entra {
+  animation: contenido-entra 260ms var(--ease-salida) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-paginado] .grilla-pagina-entra {
+    animation: none;
   }
 }
 

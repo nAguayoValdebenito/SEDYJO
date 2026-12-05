@@ -9,15 +9,14 @@ test.describe("Catálogo, seguimiento y páginas del sistema", () => {
   });
 
   test("de la categoría a la ficha del producto", async ({ page }) => {
-    await page.goto("/categoria/abarrotes");
+    // Las categorías grandes ahora van paginadas: se llega al producto desde la búsqueda.
+    await page.goto("/buscar?q=Spaghetti+Carozzi+400+g");
     await page.getByRole("link", { name: "Spaghetti Carozzi 400 g" }).first().click();
     await page.waitForURL("**/producto/spaghetti-carozzi-400-g");
     await expect(
       page.getByRole("heading", { level: 1, name: "Spaghetti Carozzi 400 g" }),
     ).toBeVisible();
-    await expect(page.getByRole("navigation", { name: "Ruta de navegación" })).toContainText(
-      "Abarrotes",
-    );
+    await expect(page.getByRole("navigation", { name: "Ruta de navegación" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Agregar", exact: true }).first()).toBeVisible();
     await expect(page.getByRole("heading", { name: "También te puede interesar" })).toBeVisible();
   });

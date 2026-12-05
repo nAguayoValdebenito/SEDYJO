@@ -31,3 +31,6 @@ export const URL_SITIO = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.sedyj
 export const NOMBRE_SITIO = "Comercial Sedyjo";
 export const DESCRIPCION_SITIO =
   "Abarrotes, confitería, bebidas, aseo, higiene personal y detergentes. Compra online en Comercial Sedyjo, con despacho a domicilio en San Pedro de la Paz.";
+
+/** Productos por página en los listados (categoría, búsqueda y ofertas). 24 llena filas de 2, 3, 4 y 6. */
+export const PRODUCTOS_POR_PAGINA = 24;

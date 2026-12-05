@@ -1,6 +1,7 @@
 import { Contenedor } from "@/components/ui/Contenedor";
 import { Esqueleto } from "@/components/ui/Esqueleto";
 import { cn } from "@/lib/utils/cn";
+import { CLASES_GRILLA_PRODUCTOS } from "./grilla-productos";
 
 /** Esqueletos con las mismas medidas que las tarjetas y secciones reales del catálogo. */
 
@@ -47,7 +48,7 @@ export function EsqueletoGrillaProductos({ cantidad = 5 }: { cantidad?: number }
   return (
     <>
       <Estado texto="Cargando productos" />
-      <div aria-busy="true" className={gridOfertas}>
+      <div aria-busy="true" className={CLASES_GRILLA_PRODUCTOS}>
         {Array.from({ length: cantidad }, (_, i) => (
           <EsqueletoTarjetaProducto key={i} />
         ))}
